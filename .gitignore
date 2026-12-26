@@ -26,3 +26,6 @@ replay_pid*
 # IDE files
 .idea
 java-dsa-cheatsheet.iml
+
+# Build output
+out/

@@ -182,7 +182,7 @@ See [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java), [graphs/GraphTraversal.jav
 - Each file is a standalone snippet: no `package`, a top-level `void main()`, `import static java.lang.IO.println;`, and 2-space indentation.
 - Method and record comments are 1–2 lines describing behavior and, where relevant, complexity.
 - Quick-reference snippets above are fragments; the linked files are the runnable versions.
-- Formatting follows **Google Java Format** (2-space indent, static imports first). In IntelliJ IDEA, install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format); it is already enabled for this project in `.idea/google-java-format.xml`.
+- Formatting follows **Google Java Format** (2-space indent, static imports first). In IntelliJ IDEA, install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format); it is already enabled for this project in `.idea/google-java-format.xml`. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks.
 
 ## Run Any File
 
@@ -194,4 +194,4 @@ java patterns/BinarySearch.java
 java graphs/UnionFind.java
 ```
 
-No build tool required. JDK 25 LTS.
+Run every file at once with `./verify.sh`. No build tool required. JDK 25 LTS.

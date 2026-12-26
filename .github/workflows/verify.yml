@@ -14,9 +14,4 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
       - name: Verify snippets
-        run: |
-          for f in $(find . -name '*.java' | sort); do
-            echo "=== $f ==="
-            java "$f"
-            echo ""
-          done
+        run: ./verify.sh
