@@ -15,6 +15,7 @@ jobs:
           distribution: 'temurin'
       - name: Verify snippets
         run: |
-          for f in $(find . -name '*.java'); do
+          for f in $(find . -name '*.java' | sort); do
+            echo "=== $f ==="
             java "$f"
           done
