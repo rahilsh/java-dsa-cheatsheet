@@ -1,8 +1,9 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
-import static java.lang.IO.println;
 
 void main() {
   char[][] grid = {
@@ -14,16 +15,19 @@ void main() {
   println("bfs=" + bfsShortestPath(grid));
 }
 
-/* Counts connected components of '1' cells using DFS flood fill. */
+/* Counts connected components of '1' cells using DFS flood fill; returns 0 for an empty grid. */
 int numIslands(char[][] grid) {
   int rows = grid.length;
+  if (rows == 0 || grid[0].length == 0) {
+    return 0;
+  }
   int cols = grid[0].length;
   int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-  Set<Cell> visited = new HashSet<>();
+  Set<GridCell> visited = new HashSet<>();
   int count = 0;
   for (int r = 0; r < rows; r++) {
     for (int c = 0; c < cols; c++) {
-      if (grid[r][c] == '1' && visited.add(new Cell(r, c))) {
+      if (grid[r][c] == '1' && visited.add(new GridCell(r, c))) {
         count++;
         dfs(grid, r, c, dirs, rows, cols, visited);
       }
@@ -33,12 +37,12 @@ int numIslands(char[][] grid) {
 }
 
 /* Recursively visits all 4-directionally connected '1' cells from (r, c). */
-void dfs(char[][] grid, int r, int c, int[][] dirs, int rows, int cols, Set<Cell> visited) {
+void dfs(char[][] grid, int r, int c, int[][] dirs, int rows, int cols, Set<GridCell> visited) {
   for (int[] d : dirs) {
     int nr = r + d[0];
     int nc = c + d[1];
     if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == '1') {
-      Cell next = new Cell(nr, nc);
+      GridCell next = new GridCell(nr, nc);
       if (visited.add(next)) {
         dfs(grid, nr, nc, dirs, rows, cols, visited);
       }
@@ -47,21 +51,24 @@ void dfs(char[][] grid, int r, int c, int[][] dirs, int rows, int cols, Set<Cell
 }
 
 /* Returns the fewest steps from the top-left to bottom-right cell through '1's,
- * or -1 when no path exists. */
+ * or -1 when no path exists or the start is blocked. */
 int bfsShortestPath(char[][] grid) {
   int rows = grid.length;
+  if (rows == 0 || grid[0].length == 0 || grid[0][0] != '1') {
+    return -1;
+  }
   int cols = grid[0].length;
   int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-  Set<Cell> visited = new HashSet<>();
-  Queue<Cell> q = new ArrayDeque<>();
-  Cell start = new Cell(0, 0);
+  Set<GridCell> visited = new HashSet<>();
+  Queue<GridCell> q = new ArrayDeque<>();
+  GridCell start = new GridCell(0, 0);
   visited.add(start);
   q.offer(start);
   int steps = 0;
   while (!q.isEmpty()) {
     int size = q.size();
     for (int i = 0; i < size; i++) {
-      Cell curr = q.poll();
+      GridCell curr = q.poll();
       if (curr.r() == rows - 1 && curr.c() == cols - 1) {
         return steps;
       }
@@ -69,7 +76,7 @@ int bfsShortestPath(char[][] grid) {
         int nr = curr.r() + d[0];
         int nc = curr.c() + d[1];
         if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && grid[nr][nc] == '1') {
-          Cell next = new Cell(nr, nc);
+          GridCell next = new GridCell(nr, nc);
           if (visited.add(next)) {
             q.offer(next);
           }
@@ -82,4 +89,4 @@ int bfsShortestPath(char[][] grid) {
 }
 
 /* Record holding a grid cell's row and column, used as a visited-set key. */
-record Cell(int r, int c) {}
+record GridCell(int r, int c) {}

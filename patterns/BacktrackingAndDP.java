@@ -1,8 +1,9 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.lang.IO.println;
 
 void main() {
   int[] nums = {1, 2, 3};

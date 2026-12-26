@@ -1,7 +1,8 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import static java.lang.IO.println;
 
 void main() {
   int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};

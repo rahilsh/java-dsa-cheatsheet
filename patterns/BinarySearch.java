@@ -43,6 +43,9 @@ int lowerBound(int[] a, int target) {
 
 /* Binary searches for the largest integer whose square is <= x (floor of sqrt(x)). */
 int sqrt(int x) {
+  if (x < 0) {
+    throw new IllegalArgumentException("x must be non-negative: " + x);
+  }
   long left = 0;
   long right = x;
   while (left <= right) {

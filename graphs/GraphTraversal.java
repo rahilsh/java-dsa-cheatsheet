@@ -1,3 +1,5 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -6,7 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
-import static java.lang.IO.println;
 
 void main() {
   int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
@@ -16,9 +17,12 @@ void main() {
   println("hasCycle=" + hasCycle(graph, n));
 }
 
-/* Builds an undirected adjacency-list graph for n vertices from edge pairs. */
+/* Builds an undirected adjacency-list graph for vertices 0..n-1 from edge pairs. */
 Map<Integer, List<Integer>> buildGraph(int[][] edges, int n) {
   Map<Integer, List<Integer>> graph = new HashMap<>();
+  for (int i = 0; i < n; i++) {
+    graph.put(i, new ArrayList<>());
+  }
   for (int[] e : edges) {
     graph.computeIfAbsent(e[0], k -> new ArrayList<>()).add(e[1]);
     graph.computeIfAbsent(e[1], k -> new ArrayList<>()).add(e[0]);

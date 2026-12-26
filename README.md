@@ -14,18 +14,18 @@ Requires JDK 25.
 
 | Topic | Runnable File | Key APIs & Patterns |
 |-------|---------------|---------------------|
-| Collections | [collections/ArraysAndLists.java](collections/ArraysAndLists.java) | `Arrays.sort` overflow-safe lambdas, `getFirst`/`getLast`, `int[]` <-> `List<Integer>` |
+| Collections | [collections/ArraysAndLists.java](collections/ArraysAndLists.java) | `Comparator.comparingInt` chain, `getFirst`/`getLast`, `int[]` <-> `List<Integer>` |
 | Collections | [collections/MapsAndSets.java](collections/MapsAndSets.java) | `Map.merge` counting, zero-count auto-delete, `computeIfAbsent`, `TreeMap`/`TreeSet` floor/ceiling |
 | Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack |
-| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, local `record` types |
+| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, `record Node` comparator |
 | Collections | [collections/RecordPatterns.java](collections/RecordPatterns.java) | record pattern `instanceof` |
 | Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq, `Trie` |
 | Patterns | [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java) | Variable sliding window with `Map.merge` shrink, two-pointer target sum |
 | Patterns | [patterns/BinarySearch.java](patterns/BinarySearch.java) | Standard search, lower bound, binary search on answer |
 | Patterns | [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java) | Merge intervals with `getLast()`, 1D prefix sum range query |
 | Patterns | [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java) | Subsets backtracking, top-down memoized DP with `Map<State, Integer>` |
-| Graphs | [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java) | 4-directional `DIRS`, bounds checks, visited `Cell` record set |
-| Graphs | [graphs/GraphTraversal.java](graphs/GraphTraversal.java) | Adjacency list `computeIfAbsent`, BFS shortest path, DFS cycle detection |
+| Graphs | [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java) | 4-directional `dirs`, bounds checks, visited `GridCell` record set |
+| Graphs | [graphs/GraphTraversal.java](graphs/GraphTraversal.java) | Adjacency list `computeIfAbsent`, BFS reachable set, DFS cycle detection |
 | Graphs | [graphs/ShortestPathAndTopo.java](graphs/ShortestPathAndTopo.java) | Dijkstra's `PriorityQueue<Node>`, Kahn's topological sort |
 | Graphs | [graphs/UnionFind.java](graphs/UnionFind.java) | DSU with path compression and union by rank |
 
@@ -58,7 +58,7 @@ Integer ceil = set.ceiling(x);
 int[] arr = list.stream().mapToInt(i -> i).toArray();
 List<Integer> boxed = Arrays.stream(arr).boxed().toList();
 
-// Local record + record pattern instanceof
+// Top-level record + instanceof record pattern
 record Cell(int r, int c) {}
 if (obj instanceof Cell(int r, int c)) {
     int sum = r + c;
@@ -119,17 +119,16 @@ long range = pref[r + 1] - pref[l];
 // Subsets backtracking (snapshot)
 res.add(new ArrayList<>(path));
 
-// Top-down DP memoization with local record
+// Top-down DP memoization with a record key (MAX_VALUE / 2 sentinel avoids +1 overflow)
 record State(int idx, int rem) {}
 
 int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
     if (rem == 0) return 0;
-    if (idx == coins.length || rem < 0) return Integer.MAX_VALUE;
+    if (idx == coins.length || rem < 0) return Integer.MAX_VALUE / 2;
     State key = new State(idx, rem);
     if (memo.containsKey(key)) return memo.get(key);
 
-    int take = dp(idx, rem - coins[idx], coins, memo);
-    if (take != Integer.MAX_VALUE) take += 1;
+    int take = 1 + dp(idx, rem - coins[idx], coins, memo);
     int skip = dp(idx + 1, rem, coins, memo);
 
     int res = Math.min(take, skip);

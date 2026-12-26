@@ -1,6 +1,7 @@
+import static java.lang.IO.println;
+
 import java.util.HashMap;
 import java.util.Map;
-import static java.lang.IO.println;
 
 void main() {
   String s = "abcba";

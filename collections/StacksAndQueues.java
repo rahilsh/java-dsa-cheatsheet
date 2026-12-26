@@ -1,8 +1,9 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.Queue;
-import static java.lang.IO.println;
 
 void main() {
   Queue<Integer> q = new ArrayDeque<>();

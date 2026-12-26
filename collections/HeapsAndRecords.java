@@ -1,6 +1,7 @@
+import static java.lang.IO.println;
+
 import java.util.Arrays;
 import java.util.PriorityQueue;
-import static java.lang.IO.println;
 
 void main() {
   minHeapDemo();
