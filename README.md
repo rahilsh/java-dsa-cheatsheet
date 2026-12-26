@@ -62,11 +62,11 @@ record Cell(int r, int c) {}
 if (obj instanceof Cell(int r, int c)) {
     int sum = r + c;
 }
-```
 
 // Min-Heap & Max-Heap on int[]
 PriorityQueue<int[]> minPq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 PriorityQueue<int[]> maxPq = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+```
 
 See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java).
 
@@ -101,11 +101,11 @@ long range = pref[r + 1] - pref[l];
 
 // Subsets backtracking (snapshot)
 res.add(new ArrayList<>(path));
-```
 
 // Top-down DP memoization with local record
 record State(int i, int rem) {}
 Map<State, Integer> memo = new HashMap<>();
+```
 
 See [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java), [patterns/BinarySearch.java](patterns/BinarySearch.java), [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java), [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java).
 
