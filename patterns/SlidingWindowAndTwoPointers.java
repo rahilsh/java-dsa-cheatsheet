@@ -1,15 +1,16 @@
 import java.util.HashMap;
 import java.util.Map;
+import static java.lang.IO.println;
 
 void main() {
   String s = "abcba";
   int limit = 2;
-  IO.println("longest=" + longestSubstring(s, limit));
+  println("longest=" + longestSubstring(s, limit));
 
   int[] a = {1, 2, 3, 4, 6};
   int target = 6;
   int[] pair = twoSum(a, target);
-  IO.println("pair=(" + pair[0] + "," + pair[1] + ")");
+  println("pair=(" + pair[0] + "," + pair[1] + ")");
 }
 
 int longestSubstring(String s, int limit) {

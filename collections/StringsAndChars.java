@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static java.lang.IO.println;
 
 void main() {
   stringBuilderDemo();
@@ -13,41 +14,41 @@ void stringBuilderDemo() {
   StringBuilder sb = new StringBuilder();
   sb.append("abc");
   sb.deleteCharAt(sb.length() - 1);
-  IO.println("sb=" + sb);
+  println("sb=" + sb);
   String word = "racecar";
-  IO.println("palindrome=" + word.contentEquals(new StringBuilder(word).reverse()));
+  println("palindrome=" + word.contentEquals(new StringBuilder(word).reverse()));
 }
 
 void characterDemo() {
   char c = 'A';
-  IO.println("isLetterOrDigit=" + Character.isLetterOrDigit(c));
-  IO.println("isDigit=" + Character.isDigit('3'));
-  IO.println("toLowerCase=" + Character.toLowerCase(c));
+  println("isLetterOrDigit=" + Character.isLetterOrDigit(c));
+  println("isDigit=" + Character.isDigit('3'));
+  println("toLowerCase=" + Character.toLowerCase(c));
   int[] freq = new int[26];
   String s = "abac";
   for (int i = 0; i < s.length(); i++) {
     freq[s.charAt(i) - 'a']++;
   }
-  IO.println("freq=" + Arrays.toString(freq));
+  println("freq=" + Arrays.toString(freq));
 }
 
 void stringDemo() {
   String s = "hello world";
-  IO.println("substring=" + s.substring(1, 4));
+  println("substring=" + s.substring(1, 4));
   List<String> list = new ArrayList<>();
   list.add("a");
   list.add("b");
   list.add("c");
-  IO.println("join=" + String.join(",", list));
+  println("join=" + String.join(",", list));
   String[] parts = s.trim().split("\\s+");
-  IO.println("split=" + Arrays.toString(parts));
+  println("split=" + Arrays.toString(parts));
 }
 
 void trieDemo() {
   Trie trie = new Trie();
   trie.insert("apple");
-  IO.println("search=" + trie.search("apple"));
-  IO.println("startsWith=" + trie.startsWith("app"));
+  println("search=" + trie.search("apple"));
+  println("startsWith=" + trie.startsWith("app"));
 }
 
 class Trie {

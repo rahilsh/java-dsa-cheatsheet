@@ -2,13 +2,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.lang.IO.println;
 
 void main() {
   int[] nums = {1, 2, 3};
-  IO.println("subsets=" + subsets(nums));
+  println("subsets=" + subsets(nums));
 
   int[] coins = {1, 3, 4};
-  IO.println("coins=" + coinChange(coins, 6));
+  println("coins=" + coinChange(coins, 6));
 }
 
 List<List<Integer>> subsets(int[] nums) {

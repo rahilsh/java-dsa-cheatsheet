@@ -6,13 +6,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import static java.lang.IO.println;
 
 void main() {
   int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
   int n = 4;
   Map<Integer, List<Integer>> graph = buildGraph(edges, n);
-  IO.println("bfs=" + bfs(graph, 0));
-  IO.println("hasCycle=" + hasCycle(graph, n));
+  println("bfs=" + bfs(graph, 0));
+  println("hasCycle=" + hasCycle(graph, n));
 }
 
 Map<Integer, List<Integer>> buildGraph(int[][] edges, int n) {

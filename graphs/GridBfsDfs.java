@@ -2,6 +2,7 @@ import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
+import static java.lang.IO.println;
 
 void main() {
   char[][] grid = {
@@ -9,8 +10,8 @@ void main() {
     {'0', '1', '0'},
     {'1', '0', '1'}
   };
-  IO.println("islands=" + numIslands(grid));
-  IO.println("bfs=" + bfsShortestPath(grid));
+  println("islands=" + numIslands(grid));
+  println("bfs=" + bfsShortestPath(grid));
 }
 
 int numIslands(char[][] grid) {

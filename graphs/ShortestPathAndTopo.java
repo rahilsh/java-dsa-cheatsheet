@@ -6,14 +6,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.PriorityQueue;
 import java.util.Queue;
+import static java.lang.IO.println;
 
 void main() {
   int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}};
   int n = 4;
-  IO.println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
+  println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
 
   int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
-  IO.println("topo=" + topoSort(n, prereq));
+  println("topo=" + topoSort(n, prereq));
 }
 
 int[] dijkstra(int n, int[][] edges, int start) {

@@ -1,15 +1,16 @@
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static java.lang.IO.println;
 
 void main() {
   int[][] intervals = {{1, 3}, {2, 6}, {8, 10}, {15, 18}};
   int[][] merged = merge(intervals);
-  IO.println(Arrays.deepToString(merged));
+  println(Arrays.deepToString(merged));
 
   int[] nums = {1, 2, 3, 4, 5};
   long[] pref = prefixSum(nums);
-  IO.println("range[1..3]=" + rangeSum(pref, 1, 3));
+  println("range[1..3]=" + rangeSum(pref, 1, 3));
 }
 
 int[][] merge(int[][] intervals) {

@@ -2,21 +2,22 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Deque;
 import java.util.Queue;
+import static java.lang.IO.println;
 
 void main() {
   Queue<Integer> q = new ArrayDeque<>();
   q.offer(1);
   q.offer(2);
-  IO.println("queue=" + q.poll());
+  println("queue=" + q.poll());
 
   Deque<Integer> st = new ArrayDeque<>();
   st.push(10);
   st.push(20);
-  IO.println("stack=" + st.peek());
+  println("stack=" + st.peek());
   st.pop();
 
   int[] nums = {2, 1, 2, 4, 3};
-  IO.println("nextGreater=" + Arrays.toString(nextGreater(nums)));
+  println("nextGreater=" + Arrays.toString(nextGreater(nums)));
 }
 
 int[] nextGreater(int[] nums) {

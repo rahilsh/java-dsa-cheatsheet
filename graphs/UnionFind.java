@@ -1,10 +1,12 @@
+import static java.lang.IO.println;
+
 void main() {
   UnionFind uf = new UnionFind(5);
   uf.union(0, 1);
   uf.union(2, 3);
   uf.union(0, 2);
-  IO.println("count=" + uf.count());
-  IO.println("find(4)=" + uf.find(4));
+  println("count=" + uf.count());
+  println("find(4)=" + uf.find(4));
 }
 
 class UnionFind {
