@@ -17,7 +17,7 @@ int[][] merge(int[][] intervals) {
   List<int[]> res = new ArrayList<>();
   for (int[] iv : intervals) {
     if (res.isEmpty() || res.getLast()[1] < iv[0]) {
-      res.add(new int[]{iv[0], iv[1]});
+      res.add(new int[] {iv[0], iv[1]});
     } else {
       int[] last = res.getLast();
       last[1] = Math.max(last[1], iv[1]);
