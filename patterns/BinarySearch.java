@@ -8,7 +8,7 @@ void main() {
   println("sqrt=" + sqrt(8));
 }
 
-/* Finds the index of target in a sorted array, or -1 if absent. */
+/* Finds target in a sorted array in O(log n) time and O(1) space, or -1 if absent. */
 int binarySearch(int[] a, int target) {
   int left = 0;
   int right = a.length - 1;
@@ -26,7 +26,7 @@ int binarySearch(int[] a, int target) {
   return -1;
 }
 
-/* Returns the first index in a sorted array whose value is >= target. */
+/* Returns the first index in a sorted array with value >= target; O(log n) time. */
 int lowerBound(int[] a, int target) {
   int left = 0;
   int right = a.length;
@@ -41,7 +41,7 @@ int lowerBound(int[] a, int target) {
   return left;
 }
 
-/* Binary searches for the largest integer whose square is <= x (floor of sqrt(x)). */
+/* Binary searches the floor of sqrt(x) in O(log x) time; throws for negative x. */
 int sqrt(int x) {
   if (x < 0) {
     throw new IllegalArgumentException("x must be non-negative: " + x);

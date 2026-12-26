@@ -9,11 +9,14 @@ void main() {
   println("find(4)=" + uf.find(4));
 }
 
+/* Disjoint-set union (DSU) with path halving and union by rank;
+ * find/union take O(alpha(n)) amortized time, O(n) space. */
 class UnionFind {
   private final int[] parent;
   private final int[] rank;
   private int count;
 
+  /* Initializes n singleton sets in O(n) time. */
   UnionFind(int n) {
     parent = new int[n];
     rank = new int[n];
@@ -23,6 +26,7 @@ class UnionFind {
     }
   }
 
+  /* Returns the representative of x, halving parent pointers along the way. */
   int find(int x) {
     while (parent[x] != x) {
       parent[x] = parent[parent[x]];
@@ -31,6 +35,7 @@ class UnionFind {
     return x;
   }
 
+  /* Merges the sets of a and b; returns false if they are already connected. */
   boolean union(int a, int b) {
     int ra = find(a);
     int rb = find(b);
@@ -49,6 +54,7 @@ class UnionFind {
     return true;
   }
 
+  /* Returns the number of disjoint sets in O(1) time. */
   int count() {
     return count;
   }

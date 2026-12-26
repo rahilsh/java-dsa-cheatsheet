@@ -17,7 +17,7 @@ void main() {
   println("hasCycle=" + hasCycle(graph, n));
 }
 
-/* Builds an undirected adjacency-list graph for vertices 0..n-1 from edge pairs. */
+/* Builds an undirected adjacency-list graph for vertices 0..n-1 in O(V + E) time and space. */
 Map<Integer, List<Integer>> buildGraph(int[][] edges, int n) {
   Map<Integer, List<Integer>> graph = new HashMap<>();
   for (int i = 0; i < n; i++) {
@@ -30,7 +30,7 @@ Map<Integer, List<Integer>> buildGraph(int[][] edges, int n) {
   return graph;
 }
 
-/* Traverses the graph from start with BFS and returns the set of reachable vertices. */
+/* Traverses the graph from start with BFS in O(V + E) time, returning reachable vertices. */
 Set<Integer> bfs(Map<Integer, List<Integer>> graph, int start) {
   Queue<Integer> q = new ArrayDeque<>();
   Set<Integer> seen = new HashSet<>();
@@ -47,7 +47,7 @@ Set<Integer> bfs(Map<Integer, List<Integer>> graph, int start) {
   return seen;
 }
 
-/* Detects a cycle in an undirected graph by running DFS from every unvisited vertex. */
+/* Detects a cycle via DFS from every unvisited vertex; O(V + E) time, O(V) recursion space. */
 boolean hasCycle(Map<Integer, List<Integer>> graph, int n) {
   boolean[] vis = new boolean[n];
   for (int i = 0; i < n; i++) {
@@ -58,7 +58,7 @@ boolean hasCycle(Map<Integer, List<Integer>> graph, int n) {
   return false;
 }
 
-/* DFS helper that detects a cycle via an edge to a visited neighbor other than parent. */
+/* DFS helper detecting a cycle via an edge to a visited neighbor other than parent; O(V + E). */
 boolean dfsCycle(Map<Integer, List<Integer>> graph, int u, int parent, boolean[] vis) {
   vis[u] = true;
   for (int v : graph.getOrDefault(u, List.of())) {

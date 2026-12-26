@@ -14,7 +14,7 @@ void main() {
   println("pair=(" + pair[0] + "," + pair[1] + ")");
 }
 
-/* Sliding window returning the longest substring with at most limit distinct characters. */
+/* Sliding window for the longest substring with <= limit distinct chars; O(n) time, O(limit) space. */
 int longestSubstring(String s, int limit) {
   Map<Character, Integer> win = new HashMap<>();
   int left = 0;
@@ -36,7 +36,8 @@ int longestSubstring(String s, int limit) {
   return best;
 }
 
-/* Two-pointer scan over a sorted array for indices whose values sum to target, or {-1, -1}. */
+/* Two-pointer scan over a sorted array for indices summing to target; O(n) time, O(1) space,
+ * or {-1, -1} if none. */
 int[] twoSum(int[] a, int target) {
   int left = 0;
   int right = a.length - 1;

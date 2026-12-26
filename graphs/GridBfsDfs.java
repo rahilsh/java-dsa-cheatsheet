@@ -15,7 +15,7 @@ void main() {
   println("bfs=" + bfsShortestPath(grid));
 }
 
-/* Counts connected components of '1' cells using DFS flood fill; returns 0 for an empty grid. */
+/* Counts '1' regions with DFS flood fill in O(R*C) time and space; returns 0 for an empty grid. */
 int numIslands(char[][] grid) {
   int rows = grid.length;
   if (rows == 0 || grid[0].length == 0) {
@@ -36,7 +36,7 @@ int numIslands(char[][] grid) {
   return count;
 }
 
-/* Recursively visits all 4-directionally connected '1' cells from (r, c). */
+/* Recursively visits all 4-directionally connected '1' cells from (r, c); O(R*C) worst case. */
 void dfs(char[][] grid, int r, int c, int[][] dirs, int rows, int cols, Set<GridCell> visited) {
   for (int[] d : dirs) {
     int nr = r + d[0];
@@ -50,7 +50,7 @@ void dfs(char[][] grid, int r, int c, int[][] dirs, int rows, int cols, Set<Grid
   }
 }
 
-/* Returns the fewest steps from the top-left to bottom-right cell through '1's,
+/* Returns the fewest steps from top-left to bottom-right through '1's in O(R*C) time/space,
  * or -1 when no path exists or the start is blocked. */
 int bfsShortestPath(char[][] grid) {
   int rows = grid.length;

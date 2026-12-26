@@ -13,7 +13,7 @@ void main() {
   println("coins=" + coinChange(coins, 6));
 }
 
-/* Generates all subsets of nums via backtracking. */
+/* Generates all 2^n subsets of nums via backtracking; O(2^n * n) time and space. */
 List<List<Integer>> subsets(int[] nums) {
   List<List<Integer>> res = new ArrayList<>();
   List<Integer> path = new ArrayList<>();
@@ -21,7 +21,7 @@ List<List<Integer>> subsets(int[] nums) {
   return res;
 }
 
-/* Collects the current path and recurses over elements from start, adding and removing to backtrack. */
+/* Collects the current path and recurses over elements from start in O(2^n) calls, O(n) depth. */
 void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int start) {
   res.add(new ArrayList<>(path));
   for (int i = start; i < nums.length; i++) {
@@ -31,14 +31,15 @@ void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int star
   }
 }
 
-/* Returns the fewest coins needed to make amount, or -1 if no combination exists. */
+/* Returns the fewest coins to make amount in O(n * amount) time, or -1 if impossible. */
 int coinChange(int[] coins, int amount) {
   Map<State, Integer> memo = new HashMap<>();
   int res = dp(0, amount, coins, memo);
   return res >= Integer.MAX_VALUE / 2 ? -1 : res;
 }
 
-/* Memoized recursion for the minimum coins to make rem using coins from idx onward. */
+/* Memoized recursion for the minimum coins to make rem using coins from idx onward;
+ * O(1) per state, O(n * amount) states. */
 int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
   if (rem == 0) {
     return 0;

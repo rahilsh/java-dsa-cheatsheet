@@ -18,8 +18,8 @@ void main() {
   println("topo=" + topoSort(n, prereq));
 }
 
-/* Computes shortest distances from start using a min-heap; edges are {u, v, weight},
- * unreachable vertices keep Integer.MAX_VALUE, and large sums are skipped to avoid overflow. */
+/* Shortest distances from start in O(E log E) time; edges are {u, v, weight},
+ * unreachable vertices stay Integer.MAX_VALUE, and large sums are skipped to avoid overflow. */
 int[] dijkstra(int n, int[][] edges, int start) {
   Map<Integer, List<int[]>> graph = new HashMap<>();
   for (int[] e : edges) {
@@ -50,7 +50,7 @@ int[] dijkstra(int n, int[][] edges, int start) {
   return dist;
 }
 
-/* Kahn's algorithm for prerequisites given as {prereq, course}; true means no cycle. */
+/* Kahn's algorithm for prerequisites {prereq, course} in O(V + E) time; true means no cycle. */
 boolean topoSort(int n, int[][] prerequisites) {
   int[] indeg = new int[n];
   Map<Integer, List<Integer>> graph = new HashMap<>();

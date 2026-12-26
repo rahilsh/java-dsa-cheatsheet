@@ -14,7 +14,8 @@ void main() {
   println("range[1..3]=" + rangeSum(pref, 1, 3));
 }
 
-/* Sorts intervals by start and merges overlapping or adjacent ones. */
+/* Sorts intervals by start and merges overlapping or adjacent ones in place (mutates inputs);
+ * O(m log m) time, O(m) result space. */
 int[][] merge(int[][] intervals) {
   Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
   List<int[]> res = new ArrayList<>();
@@ -29,7 +30,7 @@ int[][] merge(int[][] intervals) {
   return res.toArray(new int[0][]);
 }
 
-/* Builds a running-sum array where pref[i + 1] is the sum of nums[0..i]. */
+/* Builds a running-sum array where pref[i + 1] = sum(nums[0..i]) in O(n) time and space. */
 long[] prefixSum(int[] nums) {
   int n = nums.length;
   long[] pref = new long[n + 1];
@@ -39,7 +40,7 @@ long[] prefixSum(int[] nums) {
   return pref;
 }
 
-/* Returns the sum of nums[l..r] using the prefix-sum array. */
+/* Returns the sum of nums[l..r] in O(1) using the prefix-sum array. */
 long rangeSum(long[] pref, int l, int r) {
   return pref[r + 1] - pref[l];
 }

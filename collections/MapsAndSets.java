@@ -40,7 +40,7 @@ void graphDemo() {
   println("graph=" + graph);
 }
 
-/* Looks up the floor and ceiling of a key in a sorted TreeSet. */
+/* Looks up the floor and ceiling of a key in a TreeSet; both run in O(log n) time. */
 void treeSetDemo() {
   TreeSet<Integer> set = new TreeSet<>();
   set.add(5);
@@ -48,7 +48,7 @@ void treeSetDemo() {
   println("floor=" + set.floor(3) + " ceiling=" + set.ceiling(3));
 }
 
-/* Finds the greatest key-value entry less than or equal to a key in a TreeMap. */
+/* Finds the greatest TreeMap entry <= a key in O(log n) time. */
 void treeMapDemo() {
   TreeMap<Integer, Integer> map = new TreeMap<>();
   map.put(1, 10);

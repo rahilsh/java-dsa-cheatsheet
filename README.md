@@ -4,7 +4,7 @@
 
 Zero-boilerplate Java 25 LTS source files for coding interviews. Every file runs directly — no Maven, no Gradle, no package declarations.
 
-```
+```sh
 java collections/MapsAndSets.java
 ```
 
@@ -71,12 +71,12 @@ PriorityQueue<int[]> maxPq = new PriorityQueue<>((a, b) -> Integer.compare(b[0],
 // StringBuilder / Character / int[26]
 StringBuilder sb = new StringBuilder("ab");
 sb.deleteCharAt(sb.length() - 1);
-boolean isPal = "aba".equals(new StringBuilder("aba").reverse().toString());
+boolean isPal = "aba".contentEquals(new StringBuilder("aba").reverse());
 int[] freq = new int[26];
 freq['a' - 'a']++;
 ```
 
-See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java).
+See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/StacksAndQueues.java](collections/StacksAndQueues.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java), [collections/RecordPatterns.java](collections/RecordPatterns.java), [collections/StringsAndChars.java](collections/StringsAndChars.java).
 
 ### Algorithm Patterns
 
@@ -177,11 +177,18 @@ See [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java), [graphs/GraphTraversal.jav
 - **`ArrayDeque` vs legacy `Stack`/`LinkedList`** — Use `ArrayDeque` for stack/queue; `Stack` is synchronized legacy and `LinkedList` uses more memory.
 - **`Arrays.stream(arr).boxed().toList()` vs `Arrays.asList(int[])`** — `Arrays.asList(new int[]{1,2})` creates `List<int[]>` (one element), not `List<Integer>`; stream+box+toList gives `List<Integer>`.
 
+## Conventions
+
+- Each file is a standalone snippet: no `package`, a top-level `void main()`, `import static java.lang.IO.println;`, and 2-space indentation.
+- Method and record comments are 1–2 lines describing behavior and, where relevant, complexity.
+- Quick-reference snippets above are fragments; the linked files are the runnable versions.
+- Formatting follows **Google Java Format** (2-space indent, static imports first). In IntelliJ IDEA, install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format); it is already enabled for this project in `.idea/google-java-format.xml`.
+
 ## Run Any File
 
 From the repo root:
 
-```
+```sh
 java collections/MapsAndSets.java
 java patterns/BinarySearch.java
 java graphs/UnionFind.java
