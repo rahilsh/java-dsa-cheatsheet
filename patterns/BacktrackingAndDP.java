@@ -4,52 +4,51 @@ import java.util.List;
 import java.util.Map;
 
 void main() {
-    int[] nums = {1, 2, 3};
-    IO.println("subsets=" + subsets(nums));
+  int[] nums = {1, 2, 3};
+  IO.println("subsets=" + subsets(nums));
 
-    int[] coins = {1, 3, 4};
-    IO.println("coins=" + coinChange(coins, 6));
+  int[] coins = {1, 3, 4};
+  IO.println("coins=" + coinChange(coins, 6));
 }
 
 List<List<Integer>> subsets(int[] nums) {
-    List<List<Integer>> res = new ArrayList<>();
-    List<Integer> path = new ArrayList<>();
-    backtrack(res, path, nums, 0);
-    return res;
+  List<List<Integer>> res = new ArrayList<>();
+  List<Integer> path = new ArrayList<>();
+  backtrack(res, path, nums, 0);
+  return res;
 }
 
 void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int start) {
-    res.add(new ArrayList<>(path));
-    for (int i = start; i < nums.length; i++) {
-        path.add(nums[i]);
-        backtrack(res, path, nums, i + 1);
-        path.removeLast();
-    }
+  res.add(new ArrayList<>(path));
+  for (int i = start; i < nums.length; i++) {
+    path.add(nums[i]);
+    backtrack(res, path, nums, i + 1);
+    path.removeLast();
+  }
 }
 
 int coinChange(int[] coins, int amount) {
-    Map<State, Integer> memo = new HashMap<>();
-    int res = dp(0, amount, coins, memo);
-    return res >= Integer.MAX_VALUE / 2 ? -1 : res;
+  Map<State, Integer> memo = new HashMap<>();
+  int res = dp(0, amount, coins, memo);
+  return res >= Integer.MAX_VALUE / 2 ? -1 : res;
 }
 
 int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
-    if (rem == 0) {
-        return 0;
-    }
-    if (idx == coins.length || rem < 0) {
-        return Integer.MAX_VALUE / 2;
-    }
-    State key = new State(idx, rem);
-    if (memo.containsKey(key)) {
-        return memo.get(key);
-    }
-    int take = 1 + dp(idx, rem - coins[idx], coins, memo);
-    int skip = dp(idx + 1, rem, coins, memo);
-    int res = Math.min(take, skip);
-    memo.put(key, res);
-    return res;
+  if (rem == 0) {
+    return 0;
+  }
+  if (idx == coins.length || rem < 0) {
+    return Integer.MAX_VALUE / 2;
+  }
+  State key = new State(idx, rem);
+  if (memo.containsKey(key)) {
+    return memo.get(key);
+  }
+  int take = 1 + dp(idx, rem - coins[idx], coins, memo);
+  int skip = dp(idx + 1, rem, coins, memo);
+  int res = Math.min(take, skip);
+  memo.put(key, res);
+  return res;
 }
 
-record State(int idx, int rem) {
-}
+record State(int idx, int rem) {}

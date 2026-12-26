@@ -1,6 +1,6 @@
 import java.util.ArrayDeque;
-import java.util.Arrays;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -8,64 +8,63 @@ import java.util.PriorityQueue;
 import java.util.Queue;
 
 void main() {
-    int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}};
-    int n = 4;
-    IO.println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
+  int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}};
+  int n = 4;
+  IO.println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
 
-    int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
-    IO.println("topo=" + topoSort(n, prereq));
+  int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
+  IO.println("topo=" + topoSort(n, prereq));
 }
 
 int[] dijkstra(int n, int[][] edges, int start) {
-    Map<Integer, List<int[]>> graph = new HashMap<>();
-    for (int[] e : edges) {
-        graph.computeIfAbsent(e[0], k -> new ArrayList<>()).add(new int[]{e[1], e[2]});
+  Map<Integer, List<int[]>> graph = new HashMap<>();
+  for (int[] e : edges) {
+    graph.computeIfAbsent(e[0], k -> new ArrayList<>()).add(new int[] {e[1], e[2]});
+  }
+  int[] dist = new int[n];
+  Arrays.fill(dist, Integer.MAX_VALUE);
+  dist[start] = 0;
+  record Node(int id, int d) {}
+  PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.d(), b.d()));
+  pq.offer(new Node(start, 0));
+  while (!pq.isEmpty()) {
+    Node cur = pq.poll();
+    if (cur.d() > dist[cur.id()]) {
+      continue;
     }
-    int[] dist = new int[n];
-    Arrays.fill(dist, Integer.MAX_VALUE);
-    dist[start] = 0;
-    record Node(int id, int d) {
+    for (int[] nb : graph.getOrDefault(cur.id(), List.of())) {
+      int nd = cur.d() + nb[1];
+      if (nd < dist[nb[0]]) {
+        dist[nb[0]] = nd;
+        pq.offer(new Node(nb[0], nd));
+      }
     }
-    PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.d(), b.d()));
-    pq.offer(new Node(start, 0));
-    while (!pq.isEmpty()) {
-        Node cur = pq.poll();
-        if (cur.d() > dist[cur.id()]) {
-            continue;
-        }
-        for (int[] nb : graph.getOrDefault(cur.id(), List.of())) {
-            int nd = cur.d() + nb[1];
-            if (nd < dist[nb[0]]) {
-                dist[nb[0]] = nd;
-                pq.offer(new Node(nb[0], nd));
-            }
-        }
-    }
-    return dist;
+  }
+  return dist;
 }
 
 boolean topoSort(int n, int[][] prerequisites) {
-    int[] indeg = new int[n];
-    Map<Integer, List<Integer>> graph = new HashMap<>();
-    for (int[] e : prerequisites) {
-        graph.computeIfAbsent(e[1], k -> new ArrayList<>()).add(e[0]);
-        indeg[e[0]]++;
+  int[] indeg = new int[n];
+  Map<Integer, List<Integer>> graph = new HashMap<>();
+  for (int[] e : prerequisites) {
+    graph.computeIfAbsent(e[1], k -> new ArrayList<>()).add(e[0]);
+    indeg[e[0]]++;
+  }
+  Queue<Integer> q = new ArrayDeque<>();
+  for (int i = 0; i < n; i++) {
+    if (indeg[i] == 0) {
+      q.offer(i);
     }
-    Queue<Integer> q = new ArrayDeque<>();
-    for (int i = 0; i < n; i++) {
-        if (indeg[i] == 0) {
-            q.offer(i);
-        }
+  }
+  int count = 0;
+  while (!q.isEmpty()) {
+    int u = q.poll();
+    count++;
+    for (int v : graph.getOrDefault(u, List.of())) {
+      if (--indeg[v] == 0) {
+        q.offer(v);
+      }
     }
-    int count = 0;
-    while (!q.isEmpty()) {
-        int u = q.poll();
-        count++;
-        for (int v : graph.getOrDefault(u, List.of())) {
-            if (--indeg[v] == 0) {
-                q.offer(v);
-            }
-        }
-    }
-    return count == n;
+  }
+  return count == n;
 }
