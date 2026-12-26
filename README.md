@@ -17,7 +17,8 @@ Requires JDK 25.
 | Collections | [collections/ArraysAndLists.java](collections/ArraysAndLists.java) | `Arrays.sort` overflow-safe lambdas, `getFirst`/`getLast`, `int[]` <-> `List<Integer>` |
 | Collections | [collections/MapsAndSets.java](collections/MapsAndSets.java) | `Map.merge` counting, zero-count auto-delete, `computeIfAbsent`, `TreeMap`/`TreeSet` floor/ceiling |
 | Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack |
-| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, local `record` types, record pattern `instanceof` |
+| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, local `record` types |
+| Collections | [collections/RecordPatterns.java](collections/RecordPatterns.java) | record pattern `instanceof` |
 | Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq, `Trie` |
 | Patterns | [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java) | Variable sliding window with `Map.merge` shrink, two-pointer target sum |
 | Patterns | [patterns/BinarySearch.java](patterns/BinarySearch.java) | Standard search, lower bound, binary search on answer |

@@ -6,7 +6,6 @@ void main() {
   minHeapDemo();
   maxHeapDemo();
   nodeHeapDemo();
-  recordPatternDemo();
 }
 
 void minHeapDemo() {
@@ -29,13 +28,5 @@ void nodeHeapDemo() {
   println("node=" + pq.poll());
 }
 
-void recordPatternDemo() {
-  Object obj = new Cell(2, 3);
-  if (obj instanceof Cell(int r, int c)) {
-    println("record=" + (r + c));
-  }
-}
-
 record Node(int id, int dist) {}
 
-record Cell(int r, int c) {}
