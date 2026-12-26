@@ -1,5 +1,7 @@
 # Java 25 LTS DSA Cheatsheet
 
+[![Verify Java 25 Snippets](https://github.com/rahilsh/java-dsa-cheatsheet/actions/workflows/verify.yml/badge.svg)](https://github.com/rahilsh/java-dsa-cheatsheet/actions/workflows/verify.yml)
+
 Zero-boilerplate Java 25 LTS source files for coding interviews. Every file runs directly — no Maven, no Gradle, no package declarations.
 
 ```
@@ -62,6 +64,10 @@ if (obj instanceof Cell(int r, int c)) {
 }
 ```
 
+// Min-Heap & Max-Heap on int[]
+PriorityQueue<int[]> minPq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
+PriorityQueue<int[]> maxPq = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+
 See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java).
 
 ### Algorithm Patterns
@@ -96,6 +102,10 @@ long range = pref[r + 1] - pref[l];
 // Subsets backtracking (snapshot)
 res.add(new ArrayList<>(path));
 ```
+
+// Top-down DP memoization with local record
+record State(int i, int rem) {}
+Map<State, Integer> memo = new HashMap<>();
 
 See [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java), [patterns/BinarySearch.java](patterns/BinarySearch.java), [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java), [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java).
 

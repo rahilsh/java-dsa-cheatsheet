@@ -4,12 +4,12 @@ import java.util.Map;
 void main() {
     String s = "abcba";
     int limit = 2;
-    System.out.println("longest=" + longestSubstring(s, limit));
+    IO.println("longest=" + longestSubstring(s, limit));
 
     int[] a = {1, 2, 3, 4, 6};
     int target = 6;
     int[] pair = twoSum(a, target);
-    System.out.println("pair=(" + pair[0] + "," + pair[1] + ")");
+    IO.println("pair=(" + pair[0] + "," + pair[1] + ")");
 }
 
 int longestSubstring(String s, int limit) {

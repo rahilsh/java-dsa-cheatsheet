@@ -5,11 +5,10 @@ import java.util.Map;
 
 void main() {
     int[] nums = {1, 2, 3};
-    System.out.println("subsets=" + subsets(nums));
+    IO.println("subsets=" + subsets(nums));
 
-    int n = 5;
-    int[] cost = {1, 2, 3, 4, 5};
-    System.out.println("dp=" + climb(n, cost));
+    int[] coins = {1, 3, 4};
+    IO.println("coins=" + coinChange(coins, 6));
 }
 
 List<List<Integer>> subsets(int[] nums) {
@@ -24,30 +23,33 @@ void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int star
     for (int i = start; i < nums.length; i++) {
         path.add(nums[i]);
         backtrack(res, path, nums, i + 1);
-        path.remove(path.size() - 1);
+        path.removeLast();
     }
 }
 
-int climb(int n, int[] cost) {
+int coinChange(int[] coins, int amount) {
     Map<State, Integer> memo = new HashMap<>();
-    return dp(n, cost, memo);
+    int res = dp(0, amount, coins, memo);
+    return res >= Integer.MAX_VALUE / 2 ? -1 : res;
 }
 
-int dp(int i, int[] cost, Map<State, Integer> memo) {
-    if (i <= 0) {
+int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
+    if (rem == 0) {
         return 0;
     }
-    State key = new State(i);
+    if (idx == coins.length || rem < 0) {
+        return Integer.MAX_VALUE / 2;
+    }
+    State key = new State(idx, rem);
     if (memo.containsKey(key)) {
         return memo.get(key);
     }
-    int res = dp(i - 1, cost, memo) + cost[i - 1];
-    if (i >= 2) {
-        res = Math.min(res, dp(i - 2, cost, memo) + cost[i - 1]);
-    }
+    int take = 1 + dp(idx, rem - coins[idx], coins, memo);
+    int skip = dp(idx + 1, rem, coins, memo);
+    int res = Math.min(take, skip);
     memo.put(key, res);
     return res;
 }
 
-record State(int i) {
+record State(int idx, int rem) {
 }

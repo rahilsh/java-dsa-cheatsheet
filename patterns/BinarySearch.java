@@ -1,9 +1,9 @@
 void main() {
     int[] a = {1, 3, 5, 7, 9};
     int target = 5;
-    System.out.println("found=" + binarySearch(a, target));
-    System.out.println("lower=" + lowerBound(a, 6));
-    System.out.println("sqrt=" + sqrt(8));
+    IO.println("found=" + binarySearch(a, target));
+    IO.println("lower=" + lowerBound(a, 6));
+    IO.println("sqrt=" + sqrt(8));
 }
 
 int binarySearch(int[] a, int target) {

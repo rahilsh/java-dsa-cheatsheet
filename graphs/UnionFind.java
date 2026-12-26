@@ -3,8 +3,8 @@ void main() {
     uf.union(0, 1);
     uf.union(2, 3);
     uf.union(0, 2);
-    System.out.println("count=" + uf.count());
-    System.out.println("find(4)=" + uf.find(4));
+    IO.println("count=" + uf.count());
+    IO.println("find(4)=" + uf.find(4));
 }
 
 class UnionFind {

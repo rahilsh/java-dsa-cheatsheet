@@ -1,4 +1,5 @@
 import java.util.ArrayDeque;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -9,10 +10,10 @@ import java.util.Queue;
 void main() {
     int[][] edges = {{0, 1, 4}, {0, 2, 1}, {2, 1, 2}, {1, 3, 1}};
     int n = 4;
-    System.out.println("dijkstra=" + java.util.Arrays.toString(dijkstra(n, edges, 0)));
+    IO.println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
 
     int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
-    System.out.println("topo=" + topoSort(n, prereq));
+    IO.println("topo=" + topoSort(n, prereq));
 }
 
 int[] dijkstra(int n, int[][] edges, int start) {
@@ -21,9 +22,7 @@ int[] dijkstra(int n, int[][] edges, int start) {
         graph.computeIfAbsent(e[0], k -> new ArrayList<>()).add(new int[]{e[1], e[2]});
     }
     int[] dist = new int[n];
-    for (int i = 0; i < n; i++) {
-        dist[i] = Integer.MAX_VALUE;
-    }
+    Arrays.fill(dist, Integer.MAX_VALUE);
     dist[start] = 0;
     record Node(int id, int d) {
     }

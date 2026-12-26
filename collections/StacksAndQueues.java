@@ -7,16 +7,16 @@ void main() {
     Queue<Integer> q = new ArrayDeque<>();
     q.offer(1);
     q.offer(2);
-    System.out.println("queue=" + q.poll());
+    IO.println("queue=" + q.poll());
 
     Deque<Integer> st = new ArrayDeque<>();
     st.push(10);
     st.push(20);
-    System.out.println("stack=" + st.peek());
+    IO.println("stack=" + st.peek());
     st.pop();
 
     int[] nums = {2, 1, 2, 4, 3};
-    System.out.println("nextGreater=" + Arrays.toString(nextGreater(nums)));
+    IO.println("nextGreater=" + Arrays.toString(nextGreater(nums)));
 }
 
 int[] nextGreater(int[] nums) {

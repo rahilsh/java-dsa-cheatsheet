@@ -5,19 +5,19 @@ import java.util.List;
 void main() {
     int[][] intervals = {{1, 3}, {2, 6}, {8, 10}};
     sortIntervals(intervals);
-    System.out.println(Arrays.deepToString(intervals));
+    IO.println(Arrays.deepToString(intervals));
 
     List<Integer> list = new ArrayList<>();
     list.add(5);
     list.add(1);
     list.add(3);
-    System.out.println("first=" + list.getFirst() + " last=" + list.getLast());
+    IO.println("first=" + list.getFirst() + " last=" + list.getLast());
 
     int[] arr = toIntArray(list);
-    System.out.println(Arrays.toString(arr));
+    IO.println(Arrays.toString(arr));
 
     List<Integer> boxed = toBoxed(arr);
-    System.out.println(boxed);
+    IO.println(boxed);
 }
 
 void sortIntervals(int[][] intervals) {
