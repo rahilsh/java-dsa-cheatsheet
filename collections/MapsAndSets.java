@@ -1,11 +1,11 @@
+import static java.lang.IO.println;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-import static java.lang.IO.println;
 
 void main() {
     freqDemo();
@@ -14,6 +14,8 @@ void main() {
     treeMapDemo();
 }
 
+/* Counts character frequencies with HashMap.merge, then decrements one character
+ * and removes its entry when the count drops to zero. */
 void freqDemo() {
     String s = "abac";
     Map<Character, Integer> freq = new HashMap<>();
@@ -28,6 +30,7 @@ void freqDemo() {
     println("freq=" + freq);
 }
 
+/* Builds a directed adjacency list from edge pairs using computeIfAbsent. */
 void graphDemo() {
     int[][] edges = {{0, 1}, {0, 2}, {1, 3}};
     Map<Integer, List<Integer>> graph = new HashMap<>();
@@ -37,6 +40,7 @@ void graphDemo() {
     println("graph=" + graph);
 }
 
+/* Looks up the floor and ceiling of a key in a sorted TreeSet. */
 void treeSetDemo() {
     TreeSet<Integer> set = new TreeSet<>();
     set.add(5);
@@ -44,6 +48,7 @@ void treeSetDemo() {
     println("floor=" + set.floor(3) + " ceiling=" + set.ceiling(3));
 }
 
+/* Finds the greatest key-value entry less than or equal to a key in a TreeMap. */
 void treeMapDemo() {
     TreeMap<Integer, Integer> map = new TreeMap<>();
     map.put(1, 10);

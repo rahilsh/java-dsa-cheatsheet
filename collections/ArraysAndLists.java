@@ -29,15 +29,18 @@ void main() {
   println("slice=" + Arrays.toString(sliced));
 }
 
+/* Sorts intervals by start ascending, breaking ties by end descending. */
 void sortIntervals(int[][] intervals) {
   Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0])
       .thenComparing((a, b) -> Integer.compare(b[1], a[1])));
 }
 
+/* Converts a List<Integer> into a primitive int[]. */
 int[] toIntArray(List<Integer> list) {
   return list.stream().mapToInt(i -> i).toArray();
 }
 
+/* Boxes a primitive int[] into a List<Integer>. */
 List<Integer> toBoxed(int[] arr) {
   return Arrays.stream(arr).boxed().toList();
 }

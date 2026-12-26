@@ -20,6 +20,8 @@ void main() {
   println("nextGreater=" + Arrays.toString(nextGreater(nums)));
 }
 
+/* Uses a monotonic decreasing stack of indices to find the next greater value for each
+ * element; leaves -1 where none exists. */
 int[] nextGreater(int[] nums) {
   int n = nums.length;
   int[] res = new int[n];

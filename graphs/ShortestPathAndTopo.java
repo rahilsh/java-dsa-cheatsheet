@@ -17,6 +17,8 @@ void main() {
   println("topo=" + topoSort(n, prereq));
 }
 
+/* Computes shortest distances from start in a weighted directed graph using a min-heap;
+ * unreachable vertices keep Integer.MAX_VALUE. */
 int[] dijkstra(int n, int[][] edges, int start) {
   Map<Integer, List<int[]>> graph = new HashMap<>();
   for (int[] e : edges) {
@@ -44,6 +46,7 @@ int[] dijkstra(int n, int[][] edges, int start) {
   return dist;
 }
 
+/* Kahn's algorithm: returns true if the prerequisite graph has a valid topological order. */
 boolean topoSort(int n, int[][] prerequisites) {
   int[] indeg = new int[n];
   Map<Integer, List<Integer>> graph = new HashMap<>();

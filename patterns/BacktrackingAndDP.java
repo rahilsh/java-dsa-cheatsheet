@@ -12,6 +12,7 @@ void main() {
   println("coins=" + coinChange(coins, 6));
 }
 
+/* Generates all subsets of nums via backtracking. */
 List<List<Integer>> subsets(int[] nums) {
   List<List<Integer>> res = new ArrayList<>();
   List<Integer> path = new ArrayList<>();
@@ -19,6 +20,7 @@ List<List<Integer>> subsets(int[] nums) {
   return res;
 }
 
+/* Collects the current path and recurses over elements from start, adding and removing to backtrack. */
 void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int start) {
   res.add(new ArrayList<>(path));
   for (int i = start; i < nums.length; i++) {
@@ -28,12 +30,14 @@ void backtrack(List<List<Integer>> res, List<Integer> path, int[] nums, int star
   }
 }
 
+/* Returns the fewest coins needed to make amount, or -1 if no combination exists. */
 int coinChange(int[] coins, int amount) {
   Map<State, Integer> memo = new HashMap<>();
   int res = dp(0, amount, coins, memo);
   return res >= Integer.MAX_VALUE / 2 ? -1 : res;
 }
 
+/* Memoized recursion for the minimum coins to make rem using coins from idx onward. */
 int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
   if (rem == 0) {
     return 0;
@@ -52,4 +56,5 @@ int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
   return res;
 }
 
+/* Memoization key pairing the current coin index with the remaining amount. */
 record State(int idx, int rem) {}

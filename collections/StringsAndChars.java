@@ -10,6 +10,7 @@ void main() {
   trieDemo();
 }
 
+/* Demonstrates StringBuilder append/delete and palindrome checking via reverse. */
 void stringBuilderDemo() {
   StringBuilder sb = new StringBuilder();
   sb.append("abc");
@@ -19,6 +20,7 @@ void stringBuilderDemo() {
   println("palindrome=" + word.contentEquals(new StringBuilder(word).reverse()));
 }
 
+/* Demonstrates Character helpers and counts lowercase letter frequencies into an int[26]. */
 void characterDemo() {
   char c = 'A';
   println("isLetterOrDigit=" + Character.isLetterOrDigit(c));
@@ -32,6 +34,7 @@ void characterDemo() {
   println("freq=" + Arrays.toString(freq));
 }
 
+/* Demonstrates substring, joining a list with a delimiter, and splitting whitespace-delimited words. */
 void stringDemo() {
   String s = "hello world";
   println("substring=" + s.substring(1, 4));
@@ -44,6 +47,7 @@ void stringDemo() {
   println("split=" + Arrays.toString(parts));
 }
 
+/* Inserts a word into a Trie and tests exact search and prefix lookup. */
 void trieDemo() {
   Trie trie = new Trie();
   trie.insert("apple");
