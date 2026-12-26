@@ -33,15 +33,14 @@ Requires JDK 25.
 ### Collections & Records
 
 ```java
-// Overflow-safe sort + sequenced access
-Arrays.sort(intervals, (a, b) -> a[0] != b[0]
-    ? Integer.compare(a[0], b[0])
-    : Integer.compare(b[1], a[1]));
+// Overflow-safe sort (start ascending, end descending) + sequenced access
+Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0])
+    .thenComparing((a, b) -> Integer.compare(b[1], a[1])));
 int first = list.getFirst();
 int last = list.getLast();
 
 // Map.merge counting & zero-count auto-delete
-freq.merge(ch, 1, Integer::sum);
+freq.merge(c, 1, Integer::sum);
 freq.merge(c, -1, (old, delta) -> {
     int n = old + delta;
     return n == 0 ? null : n;
@@ -81,9 +80,14 @@ See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collect
 ### Algorithm Patterns
 
 ```java
-// Two-pointer on sorted array
+// Two-pointer target sum on sorted array
 int left = 0, right = a.length - 1;
-while (left < right) { ... }
+while (left < right) {
+    int sum = a[left] + a[right];
+    if (sum == target) return new int[]{left, right};
+    if (sum < target) left++;
+    else right--;
+}
 
 // Overflow-safe midpoint
 int mid = left + (right - left) / 2;
