@@ -100,10 +100,14 @@ while (left < right) {
 }
 
 // Merge intervals with getLast()
-if (res.isEmpty() || res.getLast()[1] < iv[0]) {
-    res.add(iv);
-} else {
-    res.getLast()[1] = Math.max(res.getLast()[1], iv[1]);
+List<int[]> res = new ArrayList<>();
+for (int[] iv : intervals) {
+    if (res.isEmpty() || res.getLast()[1] < iv[0]) {
+        res.add(new int[]{iv[0], iv[1]});
+    } else {
+        int[] last = res.getLast();
+        last[1] = Math.max(last[1], iv[1]);
+    }
 }
 
 // Prefix sum range query
@@ -115,8 +119,22 @@ long range = pref[r + 1] - pref[l];
 res.add(new ArrayList<>(path));
 
 // Top-down DP memoization with local record
-record State(int i, int rem) {}
-Map<State, Integer> memo = new HashMap<>();
+record State(int idx, int rem) {}
+
+int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
+    if (rem == 0) return 0;
+    if (idx == coins.length || rem < 0) return Integer.MAX_VALUE;
+    State key = new State(idx, rem);
+    if (memo.containsKey(key)) return memo.get(key);
+
+    int take = dp(idx, rem - coins[idx], coins, memo);
+    if (take != Integer.MAX_VALUE) take += 1;
+    int skip = dp(idx + 1, rem, coins, memo);
+
+    int res = Math.min(take, skip);
+    memo.put(key, res);
+    return res;
+}
 ```
 
 See [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java), [patterns/BinarySearch.java](patterns/BinarySearch.java), [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java), [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java).
