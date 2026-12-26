@@ -49,4 +49,3 @@ int kthLargest(int[] nums, int k) {
 
 /* Record holding a node id and its distance, used for heap ordering. */
 record Node(int id, int dist) {}
-

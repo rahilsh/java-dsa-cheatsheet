@@ -22,6 +22,7 @@ void main() {
 
   int[] hist = {2, 1, 5, 6, 2, 3};
   println("largestRect=" + largestRectangle(hist));
+  println("emptyRect=" + largestRectangle(new int[0]));
 }
 
 /* Uses a monotonic decreasing stack of indices to find the next greater value for each

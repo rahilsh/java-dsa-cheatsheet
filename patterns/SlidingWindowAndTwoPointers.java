@@ -14,7 +14,8 @@ void main() {
   println("pair=(" + pair[0] + "," + pair[1] + ")");
 }
 
-/* Sliding window for the longest substring with <= limit distinct chars; O(n) time, O(limit) space. */
+/* Sliding window for the longest substring with <= limit distinct chars;
+ * O(n) time, O(limit) space. */
 int longestSubstring(String s, int limit) {
   Map<Character, Integer> win = new HashMap<>();
   int left = 0;

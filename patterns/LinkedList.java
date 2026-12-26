@@ -9,12 +9,16 @@ void main() {
   println("middle=" + middle(head).val);
   println("hasCycle=" + hasCycle(head));
   println("reversed=" + Arrays.toString(toArray(reverse(head))));
-  println("merged=" + Arrays.toString(toArray(merge(fromArray(new int[] {1, 3, 5}),
-      fromArray(new int[] {2, 4, 6})))));
+  println(
+      "merged="
+          + Arrays.toString(
+              toArray(merge(fromArray(new int[] {1, 3, 5}), fromArray(new int[] {2, 4, 6})))));
 
   ListNode loop = fromArray(new int[] {1, 2, 3});
   loop.next.next.next = loop;
   println("cycle=" + hasCycle(loop));
+  println("emptyMiddle=" + middle(null));
+  println("emptyCycle=" + hasCycle(null));
 }
 
 /* Singly linked-list node with a mutable next pointer. */

@@ -16,6 +16,7 @@ void main() {
 
   int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
   println("topo=" + Arrays.toString(topoSort(n, prereq)));
+  println("topoCycle=" + Arrays.toString(topoSort(3, new int[][] {{1, 0}, {2, 1}, {0, 2}})));
 }
 
 /* Shortest distances from start in O(E log E) time; edges are {u, v, weight},

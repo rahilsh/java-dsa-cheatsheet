@@ -1,0 +1,5 @@
+queue=1
+stack=20
+nextGreater=[4, 2, 4, -1, -1]
+largestRect=10
+emptyRect=0

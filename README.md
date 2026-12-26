@@ -19,7 +19,8 @@ Requires JDK 25.
 | Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack, largest rectangle in histogram |
 | Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, `record Node` comparator, `kthLargest` in O(n log k) |
 | Collections | [collections/RecordPatterns.java](collections/RecordPatterns.java) | record pattern `instanceof` |
-| Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq, `Trie` |
+| Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq |
+| Collections | [collections/Trie.java](collections/Trie.java) | Prefix tree `insert`/`search`/`startsWith` in O(L) |
 | Collections | [collections/ComparatorAndMapTricks.java](collections/ComparatorAndMapTricks.java) | Sort `Map.Entry` by value, `compute`/`putIfAbsent`, `subMap`, `nullsFirst` |
 | Patterns | [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java) | Variable sliding window with `Map.merge` shrink, two-pointer target sum |
 | Patterns | [patterns/BinarySearch.java](patterns/BinarySearch.java) | Standard search, lower bound, binary search on answer |
@@ -104,7 +105,7 @@ TreeMap<String, Integer> range = new TreeMap<>(scores).subMap("ada", "cyd");
 Comparator.nullsFirst(Comparator.naturalOrder());
 ```
 
-See [collections/ComparatorAndMapTricks.java](collections/ComparatorAndMapTricks.java), [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/StacksAndQueues.java](collections/StacksAndQueues.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java), [collections/RecordPatterns.java](collections/RecordPatterns.java), [collections/StringsAndChars.java](collections/StringsAndChars.java).
+See [collections/ComparatorAndMapTricks.java](collections/ComparatorAndMapTricks.java), [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/StacksAndQueues.java](collections/StacksAndQueues.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java), [collections/RecordPatterns.java](collections/RecordPatterns.java), [collections/StringsAndChars.java](collections/StringsAndChars.java), [collections/Trie.java](collections/Trie.java).
 
 ### Algorithm Patterns
 
@@ -254,7 +255,8 @@ See [strings/PatternMatching.java](strings/PatternMatching.java), [collections/S
 - Each file is a standalone snippet: no `package`, a top-level `void main()`, `import static java.lang.IO.println;`, and 2-space indentation.
 - Method and record comments are 1–2 lines describing behavior and, where relevant, complexity.
 - Quick-reference snippets above are fragments; the linked files are the runnable versions.
-- Formatting follows **Google Java Format** (2-space indent, static imports first). In IntelliJ IDEA, install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format); it is already enabled for this project in `.idea/google-java-format.xml`. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks.
+- Formatting follows **Google Java Format** (2-space indent, static imports first), checked in CI with v2.0.0. In IntelliJ IDEA, install the [google-java-format plugin](https://plugins.jetbrains.com/plugin/8527-google-java-format); it is already enabled for this project in `.idea/google-java-format.xml`. See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks.
+- Expected output for every snippet is stored under `expected/`; `./verify.sh` diffs each run against it so wrong results fail CI.
 
 ## Run Any File
 
@@ -266,4 +268,4 @@ java patterns/BinarySearch.java
 java graphs/UnionFind.java
 ```
 
-Run every file at once with `./verify.sh`. No build tool required. JDK 25 LTS.
+Run and verify every file at once with `./verify.sh` (checks output against `expected/`). No build tool required. JDK 25 LTS.

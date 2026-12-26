@@ -11,8 +11,16 @@ void main() {
     {'0', '1', '0'},
     {'1', '0', '1'}
   };
+  char[][] pathGrid = {
+    {'1', '1', '0'},
+    {'0', '1', '1'},
+    {'0', '0', '1'}
+  };
   println("islands=" + numIslands(grid));
   println("bfs=" + bfsShortestPath(grid));
+  println("bfsPath=" + bfsShortestPath(pathGrid));
+  println("emptyIslands=" + numIslands(new char[0][0]));
+  println("blockedBfs=" + bfsShortestPath(new char[][] {{'0'}}));
 }
 
 /* Counts '1' regions with DFS flood fill in O(R*C) time and space; returns 0 for an empty grid. */

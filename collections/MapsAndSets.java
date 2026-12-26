@@ -23,10 +23,13 @@ void freqDemo() {
     freq.merge(c, 1, Integer::sum);
   }
   char c = 'a';
-  freq.merge(c, -1, (old, delta) -> {
-    int n = old + delta;
-    return n == 0 ? null : n;
-  });
+  freq.merge(
+      c,
+      -1,
+      (old, delta) -> {
+        int n = old + delta;
+        return n == 0 ? null : n;
+      });
   println("freq=" + freq);
 }
 

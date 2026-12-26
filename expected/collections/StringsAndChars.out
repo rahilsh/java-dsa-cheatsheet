@@ -1,0 +1,9 @@
+sb=ab
+palindrome=true
+isLetterOrDigit=true
+isDigit=true
+toLowerCase=a
+freq=[2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+substring=ell
+join=a,b,c
+split=[hello, world]

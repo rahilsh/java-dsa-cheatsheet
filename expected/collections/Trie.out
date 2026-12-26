@@ -1,0 +1,4 @@
+search(apple)=true
+search(app)=true
+startsWith(app)=true
+startsWith(b)=false

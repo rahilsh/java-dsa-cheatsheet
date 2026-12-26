@@ -12,6 +12,7 @@ void main() {
   int[] nums = {1, 2, 3, 4, 5};
   long[] pref = prefixSum(nums);
   println("range[1..3]=" + rangeSum(pref, 1, 3));
+  println("emptyMerge=" + Arrays.deepToString(merge(new int[0][0])));
 }
 
 /* Sorts intervals by start and merges overlapping or adjacent ones in place (mutates inputs);

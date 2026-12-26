@@ -13,5 +13,17 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
+      - name: Check Google Java Format
+        run: |
+          curl -fsSL -o /tmp/google-java-format.jar \
+            https://repo1.maven.org/maven2/com/google/googlejavaformat/google-java-format/2.0.0/google-java-format-2.0.0-all-deps.jar
+          java \
+            --add-exports jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED \
+            --add-exports jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED \
+            --add-exports jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED \
+            --add-exports jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED \
+            --add-exports jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED \
+            --add-exports jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED \
+            -jar /tmp/google-java-format.jar --dry-run --set-exit-if-changed $(git ls-files '*.java')
       - name: Verify snippets
         run: ./verify.sh

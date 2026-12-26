@@ -1,0 +1,4 @@
+min=[3, 2]
+max=[5, 1]
+node=Node[id=1, dist=5]
+kthLargest=5

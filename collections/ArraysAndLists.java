@@ -31,8 +31,10 @@ void main() {
 
 /* Sorts intervals by start ascending, breaking ties by end descending; O(m log m) time. */
 void sortIntervals(int[][] intervals) {
-  Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0])
-      .thenComparing((a, b) -> Integer.compare(b[1], a[1])));
+  Arrays.sort(
+      intervals,
+      Comparator.comparingInt((int[] a) -> a[0])
+          .thenComparing((a, b) -> Integer.compare(b[1], a[1])));
 }
 
 /* Converts a List<Integer> into a primitive int[] in O(n) time and space. */

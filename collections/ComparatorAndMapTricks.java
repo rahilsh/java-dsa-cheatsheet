@@ -24,14 +24,16 @@ void main() {
 
   List<String> withNulls = new ArrayList<>(List.of("b", "a"));
   withNulls.add(null);
-  println("nullsFirst="
-      + withNulls.stream().sorted(Comparator.nullsFirst(Comparator.naturalOrder())).toList());
+  println(
+      "nullsFirst="
+          + withNulls.stream().sorted(Comparator.nullsFirst(Comparator.naturalOrder())).toList());
 }
 
 /* Sorts map entries by value descending, breaking ties by key; O(n log n) time. */
 List<Map.Entry<String, Integer>> sortedByValue(Map<String, Integer> scores) {
   return scores.entrySet().stream()
-      .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
-          .thenComparing(Map.Entry.<String, Integer>comparingByKey()))
+      .sorted(
+          Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
+              .thenComparing(Map.Entry.<String, Integer>comparingByKey()))
       .toList();
 }

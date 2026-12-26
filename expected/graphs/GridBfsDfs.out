@@ -1,0 +1,5 @@
+islands=3
+bfs=-1
+bfsPath=4
+emptyIslands=0
+blockedBfs=-1

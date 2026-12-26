@@ -1,0 +1,7 @@
+middle=3
+hasCycle=false
+reversed=[5, 4, 3, 2, 1]
+merged=[1, 2, 3, 4, 5, 6]
+cycle=true
+emptyMiddle=null
+emptyCycle=false

@@ -11,14 +11,18 @@ void main() {
   //     2   3
   //    / \   \
   //   4   5   6
-  TreeNode root = new TreeNode(1,
-      new TreeNode(2, new TreeNode(4, null, null), new TreeNode(5, null, null)),
-      new TreeNode(3, null, new TreeNode(6, null, null)));
+  TreeNode root =
+      new TreeNode(
+          1,
+          new TreeNode(2, new TreeNode(4, null, null), new TreeNode(5, null, null)),
+          new TreeNode(3, null, new TreeNode(6, null, null)));
   println("maxDepth=" + maxDepth(root));
   println("diameter=" + diameter(root));
   println("levelOrder=" + levelOrder(root));
   println("inorder=" + inorder(root));
   println("lca(4,6)=" + lca(root, 4, 6).val);
+  println("emptyDepth=" + maxDepth(null));
+  println("emptyDiameter=" + diameter(null));
 }
 
 /* Binary tree node. */
