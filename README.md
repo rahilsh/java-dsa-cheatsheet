@@ -18,6 +18,7 @@ Requires JDK 25.
 | Collections | [collections/MapsAndSets.java](collections/MapsAndSets.java) | `Map.merge` counting, zero-count auto-delete, `computeIfAbsent`, `TreeMap`/`TreeSet` floor/ceiling |
 | Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack |
 | Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, local `record` types, record pattern `instanceof` |
+| Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq, `Trie` |
 | Patterns | [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java) | Variable sliding window with `Map.merge` shrink, two-pointer target sum |
 | Patterns | [patterns/BinarySearch.java](patterns/BinarySearch.java) | Standard search, lower bound, binary search on answer |
 | Patterns | [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java) | Merge intervals with `getLast()`, 1D prefix sum range query |
@@ -66,6 +67,13 @@ if (obj instanceof Cell(int r, int c)) {
 // Min-Heap & Max-Heap on int[]
 PriorityQueue<int[]> minPq = new PriorityQueue<>((a, b) -> Integer.compare(a[0], b[0]));
 PriorityQueue<int[]> maxPq = new PriorityQueue<>((a, b) -> Integer.compare(b[0], a[0]));
+
+// StringBuilder / Character / int[26]
+StringBuilder sb = new StringBuilder("ab");
+sb.deleteCharAt(sb.length() - 1);
+boolean isPal = "aba".equals(new StringBuilder("aba").reverse().toString());
+int[] freq = new int[26];
+freq['a' - 'a']++;
 ```
 
 See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java).

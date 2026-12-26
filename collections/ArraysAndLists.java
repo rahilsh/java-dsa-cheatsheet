@@ -18,6 +18,12 @@ void main() {
 
     List<Integer> boxed = toBoxed(arr);
     IO.println(boxed);
+
+    int[] filled = new int[4];
+    Arrays.fill(filled, -1);
+    IO.println("filled=" + Arrays.toString(filled));
+    int[] sliced = Arrays.copyOfRange(arr, 1, 3);
+    IO.println("slice=" + Arrays.toString(sliced));
 }
 
 void sortIntervals(int[][] intervals) {
