@@ -15,7 +15,7 @@ void main() {
   println("dijkstra=" + Arrays.toString(dijkstra(n, edges, 0)));
 
   int[][] prereq = {{1, 0}, {2, 0}, {3, 1}, {3, 2}};
-  println("topo=" + topoSort(n, prereq));
+  println("topo=" + Arrays.toString(topoSort(n, prereq)));
 }
 
 /* Shortest distances from start in O(E log E) time; edges are {u, v, weight},
@@ -50,8 +50,9 @@ int[] dijkstra(int n, int[][] edges, int start) {
   return dist;
 }
 
-/* Kahn's algorithm for prerequisites {prereq, course} in O(V + E) time; true means no cycle. */
-boolean topoSort(int n, int[][] prerequisites) {
+/* Kahn's algorithm for prerequisites {prereq, course} in O(V + E) time; returns the order,
+ * or an empty array when a cycle exists. */
+int[] topoSort(int n, int[][] prerequisites) {
   int[] indeg = new int[n];
   Map<Integer, List<Integer>> graph = new HashMap<>();
   for (int[] e : prerequisites) {
@@ -64,15 +65,16 @@ boolean topoSort(int n, int[][] prerequisites) {
       q.offer(i);
     }
   }
+  int[] order = new int[n];
   int count = 0;
   while (!q.isEmpty()) {
     int u = q.poll();
-    count++;
+    order[count++] = u;
     for (int v : graph.getOrDefault(u, List.of())) {
       if (--indeg[v] == 0) {
         q.offer(v);
       }
     }
   }
-  return count == n;
+  return count == n ? order : new int[0];
 }

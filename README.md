@@ -16,18 +16,25 @@ Requires JDK 25.
 |-------|---------------|---------------------|
 | Collections | [collections/ArraysAndLists.java](collections/ArraysAndLists.java) | `Comparator.comparingInt` chain, `getFirst`/`getLast`, `int[]` <-> `List<Integer>` |
 | Collections | [collections/MapsAndSets.java](collections/MapsAndSets.java) | `Map.merge` counting, zero-count auto-delete, `computeIfAbsent`, `TreeMap`/`TreeSet` floor/ceiling |
-| Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack |
-| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, `record Node` comparator |
+| Collections | [collections/StacksAndQueues.java](collections/StacksAndQueues.java) | `ArrayDeque` queue/stack, monotonic stack, largest rectangle in histogram |
+| Collections | [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java) | `PriorityQueue` min/max heaps, `record Node` comparator, `kthLargest` in O(n log k) |
 | Collections | [collections/RecordPatterns.java](collections/RecordPatterns.java) | record pattern `instanceof` |
 | Collections | [collections/StringsAndChars.java](collections/StringsAndChars.java) | `StringBuilder`, `Character` helpers, `int[26]` freq, `Trie` |
+| Collections | [collections/ComparatorAndMapTricks.java](collections/ComparatorAndMapTricks.java) | Sort `Map.Entry` by value, `compute`/`putIfAbsent`, `subMap`, `nullsFirst` |
 | Patterns | [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java) | Variable sliding window with `Map.merge` shrink, two-pointer target sum |
 | Patterns | [patterns/BinarySearch.java](patterns/BinarySearch.java) | Standard search, lower bound, binary search on answer |
 | Patterns | [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java) | Merge intervals with `getLast()`, 1D prefix sum range query |
 | Patterns | [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java) | Subsets backtracking, top-down memoized DP with `Map<State, Integer>` |
+| Patterns | [patterns/LinkedList.java](patterns/LinkedList.java) | Fast/slow pointers, cycle detection, in-place reverse and merge |
+| Patterns | [patterns/Trees.java](patterns/Trees.java) | Recursive DFS, level-order BFS, diameter, LCA |
+| Patterns | [patterns/BitManipulation.java](patterns/BitManipulation.java) | `Integer` bit helpers, power-of-two check, XOR single number, reverse bits |
+| Patterns | [patterns/MathAndNumberTheory.java](patterns/MathAndNumberTheory.java) | Euclidean gcd/lcm, fast modular exponentiation, primality, sieve |
+| Patterns | [patterns/DifferenceArrayAnd2DPrefix.java](patterns/DifferenceArrayAnd2DPrefix.java) | Difference array for range updates, 2D prefix sum queries |
 | Graphs | [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java) | 4-directional `dirs`, bounds checks, visited `GridCell` record set |
-| Graphs | [graphs/GraphTraversal.java](graphs/GraphTraversal.java) | Adjacency list `computeIfAbsent`, BFS reachable set, DFS cycle detection |
-| Graphs | [graphs/ShortestPathAndTopo.java](graphs/ShortestPathAndTopo.java) | Dijkstra's `PriorityQueue<Node>`, Kahn's topological sort |
+| Graphs | [graphs/GraphTraversal.java](graphs/GraphTraversal.java) | Adjacency list `computeIfAbsent`, BFS hop distances, DFS cycle detection |
+| Graphs | [graphs/ShortestPathAndTopo.java](graphs/ShortestPathAndTopo.java) | Dijkstra's `PriorityQueue<Node>`, Kahn's topological sort order |
 | Graphs | [graphs/UnionFind.java](graphs/UnionFind.java) | DSU with path compression and union by rank |
+| Strings | [strings/PatternMatching.java](strings/PatternMatching.java) | Longest common prefix, KMP search, sliding-window anagrams |
 
 ## Quick-Reference Snippets
 
@@ -74,9 +81,30 @@ sb.deleteCharAt(sb.length() - 1);
 boolean isPal = "aba".contentEquals(new StringBuilder("aba").reverse());
 int[] freq = new int[26];
 freq['a' - 'a']++;
+
+// Size-k min-heap for kth largest in O(n log k)
+PriorityQueue<Integer> pq = new PriorityQueue<>();
+pq.offer(x);
+if (pq.size() > k) pq.poll();
+
+// Monotonic increasing stack: largest rectangle in a histogram
+while (!st.isEmpty() && heights[st.peek()] > h) {
+    int height = heights[st.pop()];
+    int width = st.isEmpty() ? i : i - st.peek() - 1;
+    best = Math.max(best, height * width);
+}
+
+// Map.Entry by value, compute/putIfAbsent, subMap, nullsFirst
+scores.entrySet().stream()
+    .sorted(Map.Entry.<String, Integer>comparingByValue(Comparator.reverseOrder())
+        .thenComparing(Map.Entry.<String, Integer>comparingByKey()))
+    .toList();
+counts.compute("a", (k, v) -> v == null ? 1 : v + 1);
+TreeMap<String, Integer> range = new TreeMap<>(scores).subMap("ada", "cyd");
+Comparator.nullsFirst(Comparator.naturalOrder());
 ```
 
-See [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/StacksAndQueues.java](collections/StacksAndQueues.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java), [collections/RecordPatterns.java](collections/RecordPatterns.java), [collections/StringsAndChars.java](collections/StringsAndChars.java).
+See [collections/ComparatorAndMapTricks.java](collections/ComparatorAndMapTricks.java), [collections/ArraysAndLists.java](collections/ArraysAndLists.java), [collections/MapsAndSets.java](collections/MapsAndSets.java), [collections/StacksAndQueues.java](collections/StacksAndQueues.java), [collections/HeapsAndRecords.java](collections/HeapsAndRecords.java), [collections/RecordPatterns.java](collections/RecordPatterns.java), [collections/StringsAndChars.java](collections/StringsAndChars.java).
 
 ### Algorithm Patterns
 
@@ -135,9 +163,34 @@ int dp(int idx, int rem, int[] coins, Map<State, Integer> memo) {
     memo.put(key, res);
     return res;
 }
+
+// Fast/slow pointers: middle and cycle detection
+while (fast != null && fast.next != null) {
+    slow = slow.next;
+    fast = fast.next.next;
+}
+
+// Tree DFS height, level-order BFS, LCA
+int h = 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
+Queue<TreeNode> q = new ArrayDeque<>();
+if (node == null || node.val == p || node.val == q) return node;
+
+// Bit tricks
+boolean pow2 = n > 0 && (n & (n - 1)) == 0;
+Integer.bitCount(n);
+
+// Euclidean gcd and fast modular exponentiation
+while (b != 0) { int t = a % b; a = b; b = t; }
+if ((exp & 1) == 1) res = res * base % mod;
+
+// Difference array range update and 2D prefix sum
+diff[l] += delta;
+diff[r + 1] -= delta;
+sum = pref[r2 + 1][c2 + 1] - pref[r1][c2 + 1]
+    - pref[r2 + 1][c1] + pref[r1][c1];
 ```
 
-See [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java), [patterns/BinarySearch.java](patterns/BinarySearch.java), [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java), [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java).
+See [patterns/SlidingWindowAndTwoPointers.java](patterns/SlidingWindowAndTwoPointers.java), [patterns/BinarySearch.java](patterns/BinarySearch.java), [patterns/IntervalsAndPrefixSum.java](patterns/IntervalsAndPrefixSum.java), [patterns/BacktrackingAndDP.java](patterns/BacktrackingAndDP.java), [patterns/LinkedList.java](patterns/LinkedList.java), [patterns/Trees.java](patterns/Trees.java), [patterns/BitManipulation.java](patterns/BitManipulation.java), [patterns/MathAndNumberTheory.java](patterns/MathAndNumberTheory.java), [patterns/DifferenceArrayAnd2DPrefix.java](patterns/DifferenceArrayAnd2DPrefix.java).
 
 ### Graphs & Grids
 
@@ -147,15 +200,17 @@ int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 int nr = r + d[0], nc = c + d[1];
 if (nr >= 0 && nr < rows && nc >= 0 && nc < cols) { ... }
 
-// BFS shortest path (ArrayDeque, never LinkedList)
+// BFS hop distances (ArrayDeque, never LinkedList)
 Queue<Integer> q = new ArrayDeque<>();
+Map<Integer, Integer> dist = new HashMap<>();
 q.offer(start);
-int curr = q.poll();
+dist.put(start, 0);
+if (dist.putIfAbsent(nei, dist.get(curr) + 1) == null) q.offer(nei);
 
 // Dijkstra with PriorityQueue<Node>
 PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.d(), b.d()));
 
-// Kahn's topological sort
+// Kahn's topological sort (returns empty array on cycle)
 int[] indeg = new int[n];
 Queue<Integer> q = new ArrayDeque<>();
 if (--indeg[v] == 0) q.offer(v);
@@ -168,6 +223,23 @@ while (parent[x] != x) {
 ```
 
 See [graphs/GridBfsDfs.java](graphs/GridBfsDfs.java), [graphs/GraphTraversal.java](graphs/GraphTraversal.java), [graphs/ShortestPathAndTopo.java](graphs/ShortestPathAndTopo.java), [graphs/UnionFind.java](graphs/UnionFind.java).
+
+### Strings & Pattern Matching
+
+```java
+// Longest common prefix
+while (!words[i].startsWith(prefix)) prefix = prefix.substring(0, prefix.length() - 1);
+
+// KMP search: LPS table + scan in O(n + m)
+while (j > 0 && text.charAt(i) != pattern.charAt(j)) j = lps[j - 1];
+if (text.charAt(i) == pattern.charAt(j)) j++;
+
+// Sliding-window anagrams of p in s (lowercase)
+if (++win[in] <= need[in]) matched++;
+if (win[out]-- <= need[out]) matched--;
+```
+
+See [strings/PatternMatching.java](strings/PatternMatching.java), [collections/StringsAndChars.java](collections/StringsAndChars.java).
 
 ## Java 25 Interview Gotchas & Fixes
 

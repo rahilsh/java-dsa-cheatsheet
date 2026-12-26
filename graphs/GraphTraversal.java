@@ -3,11 +3,9 @@ import static java.lang.IO.println;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Queue;
-import java.util.Set;
 
 void main() {
   int[][] edges = {{0, 1}, {0, 2}, {1, 3}, {2, 3}};
@@ -30,21 +28,21 @@ Map<Integer, List<Integer>> buildGraph(int[][] edges, int n) {
   return graph;
 }
 
-/* Traverses the graph from start with BFS in O(V + E) time, returning reachable vertices. */
-Set<Integer> bfs(Map<Integer, List<Integer>> graph, int start) {
+/* BFS from start returning shortest hop distances in O(V + E) time and space. */
+Map<Integer, Integer> bfs(Map<Integer, List<Integer>> graph, int start) {
   Queue<Integer> q = new ArrayDeque<>();
-  Set<Integer> seen = new HashSet<>();
+  Map<Integer, Integer> dist = new HashMap<>();
   q.offer(start);
-  seen.add(start);
+  dist.put(start, 0);
   while (!q.isEmpty()) {
     int curr = q.poll();
     for (int nei : graph.getOrDefault(curr, List.of())) {
-      if (seen.add(nei)) {
+      if (dist.putIfAbsent(nei, dist.get(curr) + 1) == null) {
         q.offer(nei);
       }
     }
   }
-  return seen;
+  return dist;
 }
 
 /* Detects a cycle via DFS from every unvisited vertex; O(V + E) time, O(V) recursion space. */

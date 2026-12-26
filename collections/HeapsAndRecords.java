@@ -7,6 +7,9 @@ void main() {
   minHeapDemo();
   maxHeapDemo();
   nodeHeapDemo();
+
+  int[] nums = {3, 2, 1, 5, 6, 4};
+  println("kthLargest=" + kthLargest(nums, 2));
 }
 
 /* Demonstrates a min-heap ordering int[] pairs by their first element. */
@@ -30,6 +33,18 @@ void nodeHeapDemo() {
   PriorityQueue<Node> pq = new PriorityQueue<>((a, b) -> Integer.compare(a.dist(), b.dist()));
   pq.offer(new Node(1, 5));
   println("node=" + pq.poll());
+}
+
+/* Returns the k-th largest value using a size-k min-heap; O(n log k) time, O(k) space. */
+int kthLargest(int[] nums, int k) {
+  PriorityQueue<Integer> pq = new PriorityQueue<>();
+  for (int x : nums) {
+    pq.offer(x);
+    if (pq.size() > k) {
+      pq.poll();
+    }
+  }
+  return pq.peek();
 }
 
 /* Record holding a node id and its distance, used for heap ordering. */
