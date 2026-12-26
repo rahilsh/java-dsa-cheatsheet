@@ -1,5 +1,6 @@
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 import static java.lang.IO.println;
@@ -29,9 +30,8 @@ void main() {
 }
 
 void sortIntervals(int[][] intervals) {
-  Arrays.sort(
-      intervals,
-      (a, b) -> a[0] != b[0] ? Integer.compare(a[0], b[0]) : Integer.compare(b[1], a[1]));
+  Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0])
+      .thenComparing((a, b) -> Integer.compare(b[1], a[1])));
 }
 
 int[] toIntArray(List<Integer> list) {
